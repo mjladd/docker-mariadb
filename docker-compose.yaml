@@ -1,0 +1,14 @@
+services:
+  mariadb:
+   # container_name: container-mariadb
+    image: mariadb
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MARIADB_ROOT_PASSWORD: example
+    volumes:
+      - mariadb-data:/var/lib/mariadb
+
+volumes:
+  mariadb-data:
